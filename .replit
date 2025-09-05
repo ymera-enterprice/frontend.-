@@ -1,0 +1,31 @@
+run = ["uvicorn", "main:app", "--host", "0.0.0.0", "--reload"]
+modules = ["python-3.11"]
+
+hidden = [".pythonlibs"]
+
+[nix]
+channel = "stable-24_05"
+packages = ["cargo", "file", "freetype", "glibcLocales", "lcms2", "libiconv", "libimagequant", "libjpeg", "libsodium", "libtiff", "libwebp", "libxcrypt", "libyaml", "nettle", "openjpeg", "openssh", "openssl", "pkg-config", "postgresql", "rustc", "tcl", "tk", "yara", "zlib"]
+
+[deployment]
+run = ["uvicorn", "main:app", "--host", "0.0.0.0"]
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 5000
+
+[[ports]]
+localPort = 8000
+externalPort = 80
+
+[workflows]
+runButton = "YMERA Server"
+
+[[workflows.workflow]]
+name = "YMERA Server"
+author = 45697468
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python main.py"
